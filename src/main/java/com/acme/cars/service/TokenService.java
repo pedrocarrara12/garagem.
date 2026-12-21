@@ -5,6 +5,7 @@ import com.auth0.jwt.JWT;
 import com.auth0.jwt.JWTVerifier;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.interfaces.DecodedJWT;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -13,7 +14,8 @@ import java.util.Date;
 
 @Service
 public class TokenService {
-    private final String secret = "MY-SUPER-SECRET-1234";
+    @Value("${security.jwt.secret}")
+    private String secret;
     public String generateToken(Usuario usuario) {
         Algorithm algorithm = Algorithm.HMAC512(secret);
         return JWT.create()

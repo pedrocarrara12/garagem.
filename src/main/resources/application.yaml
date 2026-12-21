@@ -20,6 +20,9 @@ spring:
         format_sql: true  # Formata as queries SQL para facilitar a leitura
   server:
     port: 8080
+security:
+  jwt:
+    secret: ${JWT_SECRET}
 server:
   servlet:
     encoding:

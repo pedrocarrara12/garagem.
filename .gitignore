@@ -32,3 +32,12 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Local configuration and generated exports
+.env
+.env.*
+!.env.example
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+carros.csv

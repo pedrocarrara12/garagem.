@@ -1,57 +1,88 @@
-# 🚗 **Projeto Carro & Fabricante API** 🚗
+# Garagem
 
-Este é um projeto de uma API RESTful construída com **Spring Boot** para gerenciar informações sobre **Carros** e **Fabricantes**. A API permite realizar operações de CRUD (Criar, Ler, Atualizar, Deletar) tanto para os carros quanto para os fabricantes. Além disso, também inclui a autenticação de usuários com senhas.
+Aplicação web para consultar e gerenciar carros, integrada a uma API REST em Spring Boot.
 
-## 📦 **Tecnologias Utilizadas**
+## Tecnologias
 
-- [Spring Boot](https://spring.io/projects/spring-boot)
-- [Spring Data JPA](https://spring.io/projects/spring-data)
-- [H2 Database](https://www.h2database.com/html/main.html) (para fins de teste)
-- [Docker](https://www.docker.com/)
+- Java 21 e Spring Boot 3.4
+- Spring Data JPA e banco H2
+- React, Vite e JavaScript
+- API REST com JSON e autenticação JWT
 
-## 🚀 **Como Rodar o Projeto**
+## Pré-requisitos
 
-### 1. **Pré-requisitos**
+- JDK 21
+- Node.js 20.19+ ou 22.12+ e npm
 
-Certifique-se de ter as seguintes ferramentas instaladas:
+## Executar localmente
 
-- [Java 17 ou superior](https://adoptium.net/)
-- [Maven](https://maven.apache.org/)
-- [Docker](https://www.docker.com/get-started)
+### API
 
-### 2. **Rodando Localmente**
+Na raiz do repositório:
 
-#### Clonando o Repositório
-
-```bash
-git clone https://github.com/leoinfnet/trabalho_final_react_noite.git
-cd projeto-carro-fabricante
+```powershell
+$bytes = New-Object 'System.Byte[]' 64
+$rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($bytes)
+$env:JWT_SECRET = [Convert]::ToBase64String($bytes)
+.\mvnw.cmd "-Dmaven.compiler.proc=full" spring-boot:run
 ```
 
-#### Contruindo com Maven
+No Linux ou macOS:
+
 ```bash
-mvn clean install -Dmaven.test.skip
-```
-#### Rodando
-```bash
-mvn spring-boot:run
+export JWT_SECRET="$(openssl rand -base64 64)"
+./mvnw -Dmaven.compiler.proc=full spring-boot:run
 ```
 
-### 3. **Rodando com Docker**
+A API fica disponível em `http://localhost:8080`. O banco H2 usa dados de demonstração e é reiniciado quando a API reinicia.
+
+### Frontend
+
+Em outro terminal:
+
 ```bash
-docker run -p 8080:8080 leogloriainfnet/cars:tagname
+cd frontend
+npm install
+npm run dev
 ```
-### Obs: Visite a URL do Projeto no DockerHub e e configura qual arquiteutra voce deve rodar
-- [leogloriainfnet/cars](https://hub.docker.com/repository/docker/leogloriainfnet/cars/general)
 
-## 📦 Testando
-Na pasta [collections](https://github.com/leoinfnet/trabalho_final_react_noite/tree/main/collections) existem dois arquivos para serem importados tanto no postman quanto no insomnia com exemplos de todas as urls.
+O Vite informa o endereço local, normalmente `http://localhost:5173`.
 
+Para usar outra URL da API, copie `frontend/.env.example` para `frontend/.env.local` e ajuste `VITE_API_URL`.
 
+## Funcionalidades
 
----
-⌨️ com ❤️ por [Leonardo Gloria] 😊
+- Login e consulta do perfil
+- Listagem paginada e busca por modelo, fabricante e país
+- Cadastro, edição e exclusão de carros
+- Exportação da frota em CSV
+- Interface adaptada para desktop e dispositivos móveis
 
+## Endpoints usados
 
+| Método | Endpoint | Uso |
+| --- | --- | --- |
+| `POST` | `/api/usuarios/login` | Autenticação |
+| `GET` | `/api/usuarios/my-profile` | Perfil da sessão |
+| `GET` | `/api/carros` | Listagem paginada |
+| `GET` | `/api/carros/search` | Busca por filtros |
+| `POST` | `/api/carros` | Cadastro |
+| `PUT` | `/api/carros/{id}` | Edição |
+| `DELETE` | `/api/carros/{id}` | Exclusão |
+| `GET` | `/api/carros/export-cars` | Exportação CSV |
 
+## Build e validação do frontend
 
+Na pasta `frontend`:
+
+```bash
+npm run lint
+npm run build
+```
+
+## Observações
+
+- O logout encerra a sessão no frontend e remove o token local; a API fornecida não possui endpoint de logout.
+- Os endpoints de carros da API fornecida não exigem autenticação JWT no backend.
+- A busca envia os filtros `modelo`, `fabricante` e `pais` em headers HTTP, conforme o contrato da API.
